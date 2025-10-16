@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tum RKHO - Trending Products</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+  h1 { text-align: center; margin-bottom: 20px; }
+  .product-card { background: white; border-radius: 8px; padding: 15px; margin: 10px; width: 250px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: inline-block; vertical-align: top; }
+  .product-img { width: 100%; height: 150px; object-fit: cover; border-radius: 5px; }
+  .product-name { font-weight: bold; margin: 10px 0 5px; }
+  .product-desc { font-size: 14px; color: #666; height: 50px; overflow: hidden; }
+  .btn { background: #28a745; color: white; padding: 8px 10px; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+  #previewModal { display: none; position: fixed; top: 0; left:0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
+  .modal-content { background: white; margin: 10% auto; padding: 20px; width: 80%; max-width: 500px; border-radius: 10px; }
+  .close-btn { float: right; cursor: pointer; font-size: 20px; color: gray; }
+</style>
+</head>
+<body>
+
+<h1>Tum RKHO - Trending Products</h1>
+
+<div class="product-card" data-name="Wireless Headphones" data-desc="High quality wireless headphones with noise cancellation." data-img="https://via.placeholder.com/250x150.png?text=Headphones" data-link="https://affiliate-link.com/headphones">
+  <img class="product-img" src="https://via.placeholder.com/250x150.png?text=Headphones" alt="Headphones" />
+  <div class="product-name">Wireless Headphones</div>
+  <div class="product-desc">High quality wireless headphones with noise cancellation.</div>
+  <button class="btn preview-btn">Preview</button>
+  <a href="https://affiliate-link.com/headphones" target="_blank" class="btn" style="background: #007bff; display: inline-block; text-decoration:none; margin-top: 5px;">Buy Now</a>
+</div>
+
+<div class="product-card" data-name="Smartwatch" data-desc="Stylish smartwatch with heart rate monitor and GPS." data-img="https://via.placeholder.com/250x150.png?text=Smartwatch" data-link="https://affiliate-link.com/smartwatch">
+  <img class="product-img" src="https://via.placeholder.com/250x150.png?text=Smartwatch" alt="Smartwatch" />
+  <div class="product-name">Smartwatch</div>
+  <div class="product-desc">Stylish smartwatch with heart rate monitor and GPS.</div>
+  <button class="btn preview-btn">Preview</button>
+  <a href="https://affiliate-link.com/smartwatch" target="_blank" class="btn" style="background: #007bff; display: inline-block; text-decoration:none; margin-top: 5px;">Buy Now</a>
+</div>
+
+<div id="previewModal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h2 id="modal-name"></h2>
+    <img id="modal-img" src="" alt="" style="width:100%; border-radius:8px; margin-bottom: 10px;" />
+    <p id="modal-desc"></p>
+    <a id="modal-link" href="#" target="_blank" style="color: #007bff;">Buy Now</a>
+  </div>
+</div>
+
+<script>
+  const previewButtons = document.querySelectorAll('.preview-btn');
+  const modal = document.getElementById('previewModal');
+  const modalName = document.getElementById('modal-name');
+  const modalImg = document.getElementById('modal-img');
+  const modalDesc = document.getElementById('modal-desc');
+  const modalLink = document.getElementById('modal-link');
+  const closeBtn = document.querySelector('.close-btn');
+
+  previewButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.parentElement;
+      modalName.textContent = card.dataset.name;
+      modalDesc.textContent = card.dataset.desc;
+      modalImg.src = card.dataset.img;
+      modalLink.href = card.dataset.link;
+      modal.style.display = 'block';
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  window.addEventListener('click', e => {
+    if (e.target == modal) {
+      modal.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
